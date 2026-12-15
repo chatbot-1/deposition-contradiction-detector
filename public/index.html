@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <title>Deposition Contradiction Detector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <div><strong>Deposition Desk</strong><small>Statement analysis</small></div>
+    </div>
+    <div class="appbar-meta"><span class="secure-label"><i></i> Private workspace</span><span id="mode" class="mode" hidden></span></div>
+  </header>
+
+  <main>
+    <section id="input-view" aria-labelledby="input-h">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow"><span>01</span> &nbsp; NEW ANALYSIS</p>
+          <h1 id="input-h">Compare depositions</h1>
+          <p class="lede">Review two sworn statements from the same witness. Findings are checked against the source transcripts and scored by explicit rules.</p>
+        </div>
+        <div class="step-note" aria-label="Step 1 of 2">
+          <span class="step-dot active">1</span><span class="step-line"></span><span class="step-dot">2</span>
+          <span class="step-caption current-step">Statements</span><span class="step-caption">Findings</span>
+        </div>
+      </div>
+
+      <div class="section-label"><div><h2>Source statements</h2><p>Paste each deposition transcript below to begin.</p></div><span class="witness-note"><span class="witness-icon">↔</span> Same witness</span></div>
+      <div class="pair">
+        <label class="field">
+          <span class="field-head"><span class="field-index">A</span><span><b>Earlier deposition</b><small>First statement</small></span></span>
+          <textarea id="t1" spellcheck="false" placeholder="Paste the earlier transcript. Use Q: and A: lines."></textarea>
+          <span class="field-foot">The witness’s earlier account</span>
+        </label>
+        <label class="field">
+          <span class="field-head"><span class="field-index">B</span><span><b>Later deposition</b><small>Second statement</small></span></span>
+          <textarea id="t2" spellcheck="false" placeholder="Paste the later transcript from the same witness."></textarea>
+          <span class="field-foot">The witness’s later account</span>
+        </label>
+      </div>
+      <div class="action-row">
+        <div class="actions">
+          <button id="go" class="btn primary" type="button"><span>Find contradictions</span><span aria-hidden="true">→</span></button>
+          <button id="load" class="btn" type="button">Load sample</button>
+          <button id="clear" class="btn text-btn" type="button">Clear all</button>
+        </div>
+        <span class="action-hint">Your transcripts stay in this workspace.</span>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+    </section>
+
+    <section id="results-view" hidden aria-labelledby="results-title">
+      <div class="page-heading results-heading">
+        <div>
+          <p class="eyebrow"><span>02</span> &nbsp; ANALYSIS RESULTS</p>
+          <h1 id="results-title">Contradiction review</h1>
+          <p id="summary" class="lede summary"></p>
+        </div>
+        <button id="edit" class="btn edit-btn" type="button"><span aria-hidden="true">←</span> Edit statements</button>
+      </div>
+      <div class="result-stats" aria-label="Analysis summary">
+        <div class="stat direct-stat"><span class="stat-number" id="stat-direct">0</span><span><b>Direct</b><small>contradictions</small></span></div>
+        <div class="stat infer-stat"><span class="stat-number" id="stat-inferential">0</span><span><b>Inferential</b><small>contradictions</small></span></div>
+        <div class="stat muted-stat"><span class="stat-number" id="stat-filtered">0</span><span><b>Filtered</b><small>candidates</small></span></div>
+        <div class="stat pass-stat"><span class="stat-number" id="stat-passes">0</span><span><b>Model passes</b><small>compared</small></span></div>
+      </div>
+      <div class="review-scroll" aria-label="Review findings and transcript evidence">
+        <div class="results-label"><h2>Review findings</h2><span>Select a finding to locate it in the transcripts</span></div>
+        <div class="split">
+          <div class="findings-panel">
+            <div id="tabs" class="tabs" role="tablist" aria-label="Result type"></div>
+            <div id="list" role="tabpanel"></div>
+          </div>
+          <div class="transcript-panel" aria-label="Transcripts with the selected finding highlighted">
+            <div class="transcript-panel-head"><div><h2>Transcript evidence</h2><p>Source passages are highlighted below</p></div><span id="evidence-key" class="evidence-key"><i></i> Selected evidence</span></div>
+            <div class="docs">
+              <div class="doc"><h3><span class="doc-letter">A</span> Earlier deposition</h3><pre id="d1" tabindex="0"></pre></div>
+              <div class="doc"><h3><span class="doc-letter">B</span> Later deposition</h3><pre id="d2" tabindex="0"></pre></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
